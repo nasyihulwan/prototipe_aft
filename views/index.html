@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AFT Control</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+      integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div class="text-center mt-5">
+      <button
+        id="1"
+        onclick="Arduino('1')"
+        type="button"
+        class="btn btn-outline-primary col-3 mr-2"
+      >
+        ON
+      </button>
+      <button
+        id="2"
+        onclick="Arduino('2')"
+        type="button"
+        class="btn btn-outline-danger col-3 active"
+      >
+        OFF
+      </button>
+    </div>
+    <script>
+      function Arduino(data) {
+        fetch(`http://localhost:3000/aftApi`, {
+          method: 'POST',
+          body: JSON.stringify({ data: data }),
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+
+      const on = document.getElementById('1');
+      const off = document.getElementById('2');
+
+      on.addEventListener('click', function () {
+        off.classList.remove('active');
+        on.classList.add('active');
+      });
+
+      off.addEventListener('click', function () {
+        on.classList.remove('active');
+        off.classList.add('active');
+      });
+    </script>
+  </body>
+</html>

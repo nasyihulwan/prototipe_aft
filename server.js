@@ -26,7 +26,7 @@ app.listen(3000, () => {
 
 // konektifitas dari arduino
 const port = new SerialPort({
-  path: 'COM5',
+  path: 'COM6',
   baudRate: 9600,
 });
 

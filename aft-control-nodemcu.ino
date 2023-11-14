@@ -1,11 +1,11 @@
-#define ledRed 3
-#define vibration 5
+#define vibration 14
+#define led 27
 
 void setup() {
   Serial.begin(9600);
   Serial.print("test");
-  pinMode(ledRed, OUTPUT);
   pinMode(vibration, OUTPUT);
+  pinMode(led, OUTPUT);
 }
 
 void loop() {
@@ -15,15 +15,16 @@ void loop() {
     if (!data) Serial.end();
 
     if (data == '1') {
-      digitalWrite(ledRed, HIGH);
       digitalWrite(vibration, HIGH);
+      digitalWrite(led, HIGH);
       Serial.println("ON🔛");
     }
 
     if (data == '2') {
-      digitalWrite(ledRed, LOW);
       digitalWrite(vibration, LOW);
+      digitalWrite(led, LOW);
       Serial.println("OFF📴");
     }
   }
 }
+

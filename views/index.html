@@ -15,7 +15,7 @@
     <div class="text-center mt-5">
       <button
         id="1"
-        onclick="Arduino('1')"
+        onclick="Switch('1')"
         type="button"
         class="btn btn-outline-primary col-3 mr-2"
       >
@@ -23,13 +23,32 @@
       </button>
       <button
         id="2"
-        onclick="Arduino('2')"
+        onclick="Switch('2')"
         type="button"
         class="btn btn-outline-danger col-3 active"
       >
         OFF
       </button>
     </div>
+    <script>
+      function Switch(data) {
+        let flag = true;
+        if (data == '1') {
+          function ArduinoON() {
+            if (flag) {
+              Arduino('1');
+            } else {
+              Arduino('2');
+            }
+            flag = !flag;
+          }
+          intervalOn = setInterval(ArduinoON, 1000);
+        } else if (data == '2') {
+          Arduino('2');
+          clearInterval(intervalOn);
+        }
+      }
+    </script>
     <script>
       function Arduino(data) {
         fetch(`http://localhost:3000/aftApi`, {

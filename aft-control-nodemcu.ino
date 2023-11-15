@@ -11,7 +11,7 @@ void setup() {
 void loop() {
   if (Serial.available() > 0) {
     char data = Serial.read();
-
+    
     if (!data) Serial.end();
 
     if (data == '1') {
@@ -25,6 +25,8 @@ void loop() {
       digitalWrite(led, LOW);
       Serial.println("OFF📴");
     }
+
+    delay(100);
   }
 }
 

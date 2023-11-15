@@ -17,7 +17,7 @@
         id="1"
         onclick="Switch('1')"
         type="button"
-        class="btn btn-outline-primary col-3 mr-2"
+        class="btn btn-primary col-3 mr-2"
       >
         ON
       </button>
@@ -25,7 +25,7 @@
         id="2"
         onclick="Switch('2')"
         type="button"
-        class="btn btn-outline-danger col-3 active"
+        class="btn btn-danger col-3"
       >
         OFF
       </button>
@@ -33,17 +33,15 @@
     <script>
       function Switch(data) {
         let flag = true;
-        if (data == '1') {
-          function ArduinoON() {
-            if (flag) {
-              Arduino('1');
-            } else {
-              Arduino('2');
-            }
-            flag = !flag;
-          }
+
+        const ArduinoON = () => {
+          Arduino(flag ? '1' : '2');
+          flag = !flag;
+        };
+
+        if (data === '1') {
           intervalOn = setInterval(ArduinoON, 1000);
-        } else if (data == '2') {
+        } else if (data === '2') {
           Arduino('2');
           clearInterval(intervalOn);
         }
@@ -60,15 +58,20 @@
 
       const on = document.getElementById('1');
       const off = document.getElementById('2');
+      off.disabled = true;
 
       on.addEventListener('click', function () {
-        off.classList.remove('active');
-        on.classList.add('active');
+        // on.classList.add('btn-primary');
+        off.disabled = false;
+        // off.classList.remove('active');
+        on.disabled = true;
       });
 
       off.addEventListener('click', function () {
-        on.classList.remove('active');
-        off.classList.add('active');
+        // on.classList.remove('btn-primary');
+        // off.classList.add('active');
+        on.disabled = false;
+        off.disabled = true;
       });
     </script>
   </body>

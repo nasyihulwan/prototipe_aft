@@ -8,6 +8,8 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
+const PORT = 3000;
+
 app.use(express.json());
 app.get('/', (req, res) => {
   res.sendFile(__dirname + '/views/index.html');
@@ -20,8 +22,8 @@ io.on('connection', (socket) => {
   });
 });
 
-app.listen(3000, () => {
-  console.log('server on!');
+app.listen(PORT, () => {
+  console.log(`Server on!, Listening on port ${PORT}`);
 });
 
 // konektifitas dari arduino
